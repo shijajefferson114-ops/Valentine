@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #ffe6f0;
+  overflow: hidden;
+  margin: 0;
+}
+
+h1 {
+  margin-top: 40px;
+  font-size: 38px;
+}
+
+img {
+  width: 260px;
+  border-radius: 15px;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+#buttons {
+  margin-top: 30px;
+  position: relative;
+  height: 200px;
+}
+
+button {
+  font-size: 20px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  transition: transform 0.2s ease;
+}
+
+#no {
+  background: #888;
+  color: white;
+  position: absolute;
+}
+
+#message {
+  margin-top: 25px;
+  font-size: 26px;
+  color: #ff1a4d;
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  font-size: 22px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Can you be my Valentine?</h1>
+
+<img src="photo.jpg" alt="Jeff and Rachel">
+
+<div id="buttons">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<div id="message"></div>
+
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/450p7goxZqg?autoplay=0&loop=1&playlist=450p7goxZqg"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+
+let yesScale = 1;
+
+function moveNo() {
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  yesScale += 0.15;
+  yesBtn.style.transform = "scale(" + yesScale + ")";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+yesBtn.addEventListener("click", () => {
+  document.body.style.background = "#ffb3c6";
+  message.innerHTML = "Yay ❤️ Jeff and Rachel forever!";
+  music.src += "&autoplay=1";
+  setInterval(createHeart, 180);
+});
+</script>
+
+</body>
+</html>
